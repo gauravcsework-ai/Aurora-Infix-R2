@@ -3,3 +3,5 @@ accelerate
 safetensors
 sentencepiece
 pyttsx3
+flask
+gunicorn
