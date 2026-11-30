@@ -1,0 +1,26 @@
+
+services:
+  aurora:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: aurora-app
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      PYTHONUNBUFFERED: ${PYTHONUNBUFFERED:-1}
+      HF_HOME: ${HF_HOME:-/app/model-cache}
+      PYTHONPATH: /app:/app/backend
+
+    volumes:
+      - ./data:/app/data
+      - ./state.json:/app/state.json
+      - aurora_model_cache:/app/model-cache
+
+    restart: unless-stopped
+
+volumes:
+  aurora_model_cache:

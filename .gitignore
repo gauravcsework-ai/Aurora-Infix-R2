@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment secrets
+.env
+
+# Docker
+*.log
+
+# Local test databases
+data/test.db
+
+# Python cache
+.pytest_cache/
