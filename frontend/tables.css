@@ -1,0 +1,263 @@
+/* Tables viewer page (new). Reuses tokens and components from style.css */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.twrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6px 22px 30px;
+}
+
+.thead h1 {
+  display: block;
+  font-size: clamp(34px, 5vw, 56px);
+  margin: 10px 0 6px;
+  letter-spacing: -.04em;
+}
+
+.thead p {
+  margin: 0 0 22px;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+.tgrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .tgrid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .tside {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100svh - 40px);
+    overflow: auto;
+  }
+}
+
+.tbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tbar h2 {
+  margin: 0;
+}
+
+.tbtn {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+
+.tbtn:hover,
+.tbtn:focus-visible {
+  border-color: var(--cy);
+  outline: none;
+}
+
+.tnames {
+  display: grid;
+  gap: 8px;
+}
+
+.tnames button {
+  width: 100%;
+  text-align: left;
+  font: 400 15px "DM Sans", sans-serif;
+  text-transform: capitalize;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tnames button:hover,
+.tnames button:focus-visible {
+  border-color: var(--cy);
+  outline: none;
+}
+
+.tnames button[aria-current="true"] {
+  background: linear-gradient(135deg, rgba(25, 227, 197, .16), rgba(124, 92, 255, .16));
+  border-color: var(--cy);
+}
+
+.tmain {
+  min-height: 340px;
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+
+.tmain:focus {
+  outline: none;
+}
+
+.tmain .tbar h2 {
+  text-transform: capitalize;
+}
+
+.tcount {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.tnote {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--warn);
+  background: rgba(255, 209, 102, .1);
+  border: 1px solid rgba(255, 209, 102, .35);
+}
+
+.tfilter input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+
+.tfilter input:focus {
+  outline: none;
+  border-color: var(--cy);
+}
+
+.tstate {
+  color: var(--mute);
+  padding: 40px 6px;
+  text-align: center;
+}
+
+.tstate.bad {
+  color: var(--bad);
+}
+
+.tscroll {
+  overflow: auto;
+  max-height: 70svh;
+  border-radius: 14px;
+}
+
+.ttable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ttable th {
+  position: sticky;
+  top: 0;
+  text-align: left;
+  white-space: nowrap;
+  font: 500 12px "Space Grotesk", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  padding: 12px 14px;
+  background: rgba(20, 22, 36, .92);
+  border-bottom: 1px solid var(--edge);
+}
+
+[data-theme="light"] .ttable th {
+  background: rgba(240, 242, 250, .95);
+}
+
+.ttable td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--edge);
+  vertical-align: top;
+}
+
+.ttable tbody tr:hover td {
+  background: rgba(124, 92, 255, .1);
+}
+
+.ttable .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttable .nil {
+  color: var(--mute);
+}
+
+/* Scrollbar in Aurora theme colours (cyan to violet, follows light/dark tokens) */
+.tscroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cy) transparent;
+}
+
+.tscroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.tscroll::-webkit-scrollbar-track {
+  background: var(--glass);
+  border-radius: 999px;
+}
+
+.tscroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cy), var(--vi));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.tscroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--vi), var(--mg));
+  background-clip: padding-box;
+}
+
+.tscroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Back button (top right) in Aurora gradient */
+.nav-back {
+  color: #06070C;
+  border-color: transparent;
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--cy), var(--vi));
+}
+
+.nav-back:hover,
+.nav-back:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 0 3px rgba(25, 227, 197, .3);
+  outline: none;
+}
+
+/* keep every cell on one line so wide tables scroll sideways */
+.ttable td {
+  white-space: nowrap;
+}

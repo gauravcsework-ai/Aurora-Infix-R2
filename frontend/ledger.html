@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Ledger – Aurora Infix</title>
+<meta name="theme-color" content="#06070C">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aurora.theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500&family=Caveat:wght@600&family=Noto+Sans+Devanagari:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ledger.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav">
+  <div class="brand"><span class="mark"></span><span class="bn">Aurora</span><span class="bx">INFIX</span></div>
+  <div class="nav-r"><a class="nav-link nav-back" href="index.html" aria-label="Back to home page">&larr; Back</a></div>
+</nav>
+
+<main class="lw">
+  <section class="lleft">
+    <div class="chip"><b></b>LIVE LEDGER</div>
+    <h1>Say it.<em>Watch it get written.</em></h1>
+    <p class="lead2">The old red bahi-khata, reborn. Speak a sale and the page writes it for you, line by line.</p>
+    <div class="orbrow"><button class="lorb" id="lmic" type="button" aria-label="Tap and speak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+    <div class="status" id="lst" aria-live="polite">TAP THE ORB AND SPEAK</div>
+    <form class="lform" id="lform"><input id="lin" type="text" placeholder="…or type: sold 2 kg sugar for 90" autocomplete="off" aria-label="Type an entry"><button class="go" type="submit">Write</button></form>
+    <div class="demo" id="lchips">
+      <button type="button" data-t="Sold 5 kg rice to Ravi for 300 rupees">Sold rice ₹300</button>
+      <button type="button" data-t="Bought 20 kg sugar for 700 rupees">Bought sugar ₹700</button>
+      <button type="button" data-t="Spent 150 rupees on electricity">Spent ₹150</button>
+    </div>
+  </section>
+
+  <section class="book" aria-label="Today’s ledger">
+    <div class="spine"></div>
+    <div class="page">
+      <header class="bh"><b>बही-खाता</b><span>Today’s Ledger</span><time id="ldate"></time></header>
+      <div class="cols"><span>Detail</span><span>Type</span><span>Amount</span></div>
+      <div class="rows" id="rows" aria-live="polite"></div>
+      <footer class="tot">
+        <div>Sales<b id="tS">₹0</b></div><div>Bought<b id="tB">₹0</b></div><div>Spent<b id="tE">₹0</b></div><div class="pf">Profit<b id="tP">₹0</b></div>
+      </footer>
+    </div>
+  </section>
+</main>
+<script src="ledger.js"></script>
+<script src="scrollbar.js"></script>
+</body>
+</html>

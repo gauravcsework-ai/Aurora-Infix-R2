@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tables – Aurora Infix</title>
+<meta name="theme-color" content="#06070C">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aurora.theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tables.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav class="nav">
+  <div class="brand"><span class="mark"></span><span class="bn">Aurora</span><span class="bx">INFIX</span></div>
+  <div class="nav-r"><a class="nav-link nav-back" href="index.html" aria-label="Back to home page">&larr; Back</a></div>
+</nav>
+
+<main class="twrap">
+  <header class="thead">
+    <h1>Tables</h1>
+    <p>Pick a table on the left to see everything stored in it.</p>
+  </header>
+  <div class="tgrid">
+    <aside class="glass tside" aria-label="Table names">
+      <div class="tbar"><h2>Tables</h2><button class="tbtn" id="trefresh" type="button" aria-label="Reload tables">&#8635;</button></div>
+      <div class="tnames" id="tnames"></div>
+    </aside>
+
+    <section class="glass tmain" id="tmain" tabindex="-1" aria-live="polite">
+      <div class="tbar"><h2 id="ttitle">Table</h2><span class="tcount" id="tcount"></span></div>
+      <div class="tnote" id="tnote" hidden></div>
+      <label class="tfilter" id="tfwrap" hidden><span class="sr">Filter rows</span><input id="tfilter" type="search" placeholder="Filter rows…" autocomplete="off"></label>
+      <div class="tstate" id="tstate">Select a table on the left.</div>
+      <div class="tscroll"><table class="ttable" id="ttable" hidden><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script src="tables.js"></script>
+<script src="scrollbar.js"></script>
+</body>
+</html>

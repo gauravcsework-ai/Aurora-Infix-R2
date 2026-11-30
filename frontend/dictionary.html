@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dictionary – Aurora Infix</title>
+<meta name="theme-color" content="#06070C">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('aurora.theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Oriya:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dictionary.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="nav">
+  <div class="brand"><span class="mark"></span><span class="bn">Aurora</span><span class="bx">INFIX</span></div>
+  <div class="nav-r"><a class="nav-link nav-back" href="index.html" aria-label="Back to home page">&larr; Back</a></div>
+</nav>
+
+<main class="dwrap">
+  <header class="dhead">
+    <h1>Dictionary</h1>
+    <p>Words your shop uses, in English, Hindi and Odia. Pick a name on the left.</p>
+  </header>
+
+  <div class="dgrid">
+    <aside class="glass dside" aria-label="Dictionary names">
+      <label class="dsearch"><span class="sr">Search all words</span><input id="dq" type="search" placeholder="Search all words…" autocomplete="off"></label>
+      <div class="dlist" id="dlist"></div>
+    </aside>
+
+    <section class="glass dmain" id="dmain" aria-live="polite" tabindex="-1">
+      <h2 id="dtitle">Dictionary</h2>
+      <div class="dempty" id="dempty">Select a name on the left to open its dictionary.</div>
+      <div class="dscroll"><table class="dtable" id="dtable" hidden>
+        <thead><tr><th>English</th><th>हिन्दी</th><th>ଓଡ଼ିଆ</th></tr></thead>
+        <tbody id="dbody"></tbody>
+      </table></div>
+      <p class="dnote">Please check spellings with a native speaker before using them in your shop.</p>
+    </section>
+  </div>
+</main>
+<script src="dictionary.js"></script>
+<script src="scrollbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Dictionary page (new). Reuses tokens and components from style.css */
+.nav-link {
+  font: 500 13px "Space Grotesk", sans-serif;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--glass);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  border-color: var(--cy);
+  outline: none;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.dwrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 6px 22px 20px;
+}
+
+.dhead h1 {
+  display: block;
+  font-size: clamp(34px, 5vw, 56px);
+  margin: 10px 0 6px;
+  letter-spacing: -.04em;
+}
+
+.dhead p {
+  margin: 0 0 22px;
+  color: var(--mute);
+  font-size: 16px;
+}
+
+.dgrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .dgrid {
+    grid-template-columns: 300px 1fr;
+  }
+  .dside {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100svh - 40px);
+    overflow: auto;
+  }
+}
+
+.dsearch input {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.dsearch input:focus {
+  outline: none;
+  border-color: var(--cy);
+  box-shadow: 0 0 0 3px rgba(25, 227, 197, .18);
+}
+
+.dlist {
+  display: grid;
+  gap: 8px;
+}
+
+.dlist button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font: 400 15px "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.dlist button small {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.dlist button:hover,
+.dlist button:focus-visible {
+  border-color: var(--cy);
+  outline: none;
+}
+
+.dlist button[aria-current="true"] {
+  background: linear-gradient(135deg, rgba(25, 227, 197, .16), rgba(124, 92, 255, .16));
+  border-color: var(--cy);
+}
+
+.dmain {
+  min-height: 320px;
+  scroll-margin-top: 16px;
+}
+
+.dmain:focus {
+  outline: none;
+}
+
+.dempty {
+  color: var(--mute);
+  padding: 40px 6px;
+  text-align: center;
+}
+
+.dscroll {
+  overflow-x: auto;
+}
+
+.dtable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  min-width: 480px;
+}
+
+.dtable th {
+  text-align: left;
+  font: 500 12px "Space Grotesk", sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--mute);
+  padding: 0 14px 4px;
+}
+
+.dtable td {
+  padding: 13px 14px;
+  background: var(--glass);
+  border-block: 1px solid var(--edge);
+  font-size: 15px;
+}
+
+.dtable td:first-child {
+  border-left: 1px solid var(--edge);
+  border-radius: 14px 0 0 14px;
+  font-weight: 400;
+}
+
+.dtable td:last-child {
+  border-right: 1px solid var(--edge);
+  border-radius: 0 14px 14px 0;
+}
+
+.dtable td:nth-child(2) {
+  font-family: "Noto Sans Devanagari", "DM Sans", sans-serif;
+}
+
+.dtable td:nth-child(3) {
+  font-family: "Noto Sans Oriya", "DM Sans", sans-serif;
+}
+
+.dtable tr.row-in td {
+  animation: rin .35s both;
+}
+
+@keyframes rin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dtable tr.row-in td {
+    animation: none;
+  }
+}
+
+.dnote {
+  margin: 14px 2px 0;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* Back button (top right) in Aurora gradient */
+.nav-back {
+  color: #06070C;
+  border-color: transparent;
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--cy), var(--vi));
+}
+
+.nav-back:hover,
+.nav-back:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 0 3px rgba(25, 227, 197, .3);
+  outline: none;
+}
