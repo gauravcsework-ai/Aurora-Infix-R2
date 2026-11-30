@@ -14,32 +14,32 @@ try{document.documentElement.dataset.theme=localStorage.getItem('aurora.theme')=
 </head>
 <body>
 <div class="boot" id="boot" role="status" aria-label="Starting Aurora Infix. Welcome.">
-  <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i>
-  <div class="w-card">
-    <div class="w-logo"><span class="w-mark" aria-hidden="true"></span>Aurora <b>Infix</b></div>
-    <div class="w-hello" id="wHello" lang="en">Welcome</div>
-    <div class="w-lang" id="wLang" aria-hidden="true">English</div>
-    <p class="w-line">Your shop’s helper. Just speak, and we write your accounts.</p>
+    <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i>
+    <div class="w-card">
+        <div class="w-logo"><span class="w-mark" aria-hidden="true"></span>Aurora <b>Infix</b></div>
+        <div class="w-hello" id="wHello" lang="en">Welcome</div>
+        <div class="w-lang" id="wLang" aria-hidden="true">English</div>
+        <p class="w-line">Your shop’s helper. Just speak, and we write your accounts.</p>
 
-    <div class="w-steps" aria-hidden="true">
-      <div class="w-step" style="--d:.5s">
-        <span class="w-ic c1"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <b>Speak</b><span>Say what you sold or bought</span>
-      </div>
-      <div class="w-step" style="--d:1.3s">
-        <span class="w-ic c2"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
-        <b>We write it</b><span>Your notebook fills itself</span>
-      </div>
-      <div class="w-step" style="--d:2.1s">
-        <span class="w-ic c3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 11h7M10 7.5c3 0 4.5 1.3 4.5 3s-1.5 3-4.5 3l4.5 4"/></svg></span>
-        <b>See profit</b><span>Know how much you earned</span>
-      </div>
+        <div class="w-steps" aria-hidden="true">
+            <div class="w-step" style="--d:.5s">
+                <span class="w-ic c1"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+                <b>Speak</b><span>Say what you sold or bought</span>
+            </div>
+            <div class="w-step" style="--d:1.3s">
+                <span class="w-ic c2"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+                <b>We write it</b><span>Your notebook fills itself</span>
+            </div>
+            <div class="w-step" style="--d:2.1s">
+                <span class="w-ic c3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 11h7M10 7.5c3 0 4.5 1.3 4.5 3s-1.5 3-4.5 3l4.5 4"/></svg></span>
+                <b>See profit</b><span>Know how much you earned</span>
+            </div>
+        </div>
+
+        <div class="w-bar" aria-hidden="true"><i id="wFill"></i></div>
+        <div class="w-msg" id="wMsg">Getting ready…</div>
+        <button class="w-go" id="wGo" type="button">Skip</button>
     </div>
-
-    <div class="w-bar" aria-hidden="true"><i id="wFill"></i></div>
-    <div class="w-msg" id="wMsg">Getting ready…</div>
-    <button class="w-go" id="wGo" type="button">Skip</button>
-  </div>
 </div>
 
 <script>/* show the welcome animation only once per visit: when you come back to this page it is skipped */
@@ -48,188 +48,188 @@ try{if(sessionStorage.getItem("aurora.booted")){var bt=document.getElementById("
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <nav class="nav">
-  <div class="brand"><span class="mark"></span><span class="bn">Aurora</span><span class="bx">INFIX</span></div>
-  <div class="nav-r">
-    <a class="nav-link" href="dictionary.html">Dictionary</a>
-    <a class="nav-link" href="ledger.html">Live Ledger</a>
-    <a class="nav-link" href="tables.html">Tables</a>
-    <a class="nav-link" href="home.html">Welcome</a>
-    <div class="pill"><span class="dot"></span><span id="conn">Voice engine online</span></div>
-    <button class="set-btn" id="setBtn" type="button" aria-haspopup="dialog" aria-controls="settings" aria-label="Open settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
-    </button>
-    <button class="acct-btn" id="acctBtn" type="button" aria-haspopup="dialog" aria-controls="acct" aria-label="Open account">
-      <span class="av" id="acctAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
-      <span class="an" id="acctName">Log in</span>
-    </button>
-  </div>
+    <div class="brand"><span class="mark"></span><span class="bn">Aurora</span><span class="bx">INFIX</span></div>
+    <div class="nav-r">
+        <a class="nav-link" href="dictionary.html">Dictionary</a>
+        <a class="nav-link" href="ledger.html">Live Ledger</a>
+        <a class="nav-link" href="tables.html">Tables</a>
+        <a class="nav-link" href="home.html">Welcome</a>
+        <div class="pill"><span class="dot"></span><span id="conn">Voice engine online</span></div>
+        <button class="set-btn" id="setBtn" type="button" aria-haspopup="dialog" aria-controls="settings" aria-label="Open settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+        </button>
+        <button class="acct-btn" id="acctBtn" type="button" aria-haspopup="dialog" aria-controls="acct" aria-label="Open account">
+            <span class="av" id="acctAv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <span class="an" id="acctName">Log in</span>
+        </button>
+    </div>
 </nav>
 
 <div class="scrim" id="acctScrim"></div>
 <aside class="acct" id="acct" role="dialog" aria-modal="true" aria-labelledby="acctTitle" aria-hidden="true">
-  <header class="acct-h">
-    <h2 id="acctTitle">Account</h2>
-    <button class="acct-x" id="acctClose" type="button" aria-label="Close account panel">&times;</button>
-  </header>
+    <header class="acct-h">
+        <h2 id="acctTitle">Account</h2>
+        <button class="acct-x" id="acctClose" type="button" aria-label="Close account panel">&times;</button>
+    </header>
 
-  <div id="vAuth">
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" id="tabIn" aria-selected="true">Log in</button>
-      <button type="button" role="tab" id="tabUp" aria-selected="false">Sign up</button>
+    <div id="vAuth">
+        <div class="tabs" role="tablist">
+            <button type="button" role="tab" id="tabIn" aria-selected="true">Log in</button>
+            <button type="button" role="tab" id="tabUp" aria-selected="false">Sign up</button>
+        </div>
+        <p class="acct-sub" id="authSub">Welcome back. Log in to see your business.</p>
+        <form id="authForm" novalidate>
+            <label class="f up"><span>Your name</span><input id="fName" type="text" autocomplete="name" placeholder="Ravi Kumar"></label>
+            <label class="f up"><span>Business name</span><input id="fBiz" type="text" autocomplete="organization" placeholder="Ravi General Store"></label>
+            <label class="f"><span>Email</span><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label class="f"><span>Password</span><input id="fPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" required></label>
+            <div class="err" id="authErr" role="alert"></div>
+            <button class="go" id="authGo" type="submit">Log in</button>
+        </form>
     </div>
-    <p class="acct-sub" id="authSub">Welcome back. Log in to see your business.</p>
-    <form id="authForm" novalidate>
-      <label class="f up"><span>Your name</span><input id="fName" type="text" autocomplete="name" placeholder="Ravi Kumar"></label>
-      <label class="f up"><span>Business name</span><input id="fBiz" type="text" autocomplete="organization" placeholder="Ravi General Store"></label>
-      <label class="f"><span>Email</span><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <label class="f"><span>Password</span><input id="fPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" required></label>
-      <div class="err" id="authErr" role="alert"></div>
-      <button class="go" id="authGo" type="submit">Log in</button>
-    </form>
-  </div>
 
-  <div id="vProfile" hidden>
-    <div class="who">
-      <span class="av big" id="pAv">A</span>
-      <div><b id="pName">—</b><small id="pMail">—</small></div>
+    <div id="vProfile" hidden>
+        <div class="who">
+            <span class="av big" id="pAv">A</span>
+            <div><b id="pName">—</b><small id="pMail">—</small></div>
+        </div>
+        <span class="ok-badge"><i></i>Signed in</span>
+        <dl class="kv">
+            <div><dt>Business</dt><dd id="pBiz">—</dd></div>
+            <div><dt>Member since</dt><dd id="pSince">—</dd></div>
+            <div><dt>Plan</dt><dd>Free</dd></div>
+        </dl>
+        <button class="go ghost" id="pOut" type="button">Sign out</button>
+        <button class="lnk" id="pDel" type="button">Delete account</button>
     </div>
-    <span class="ok-badge"><i></i>Signed in</span>
-    <dl class="kv">
-      <div><dt>Business</dt><dd id="pBiz">—</dd></div>
-      <div><dt>Member since</dt><dd id="pSince">—</dd></div>
-      <div><dt>Plan</dt><dd>Free</dd></div>
-    </dl>
-    <button class="go ghost" id="pOut" type="button">Sign out</button>
-    <button class="lnk" id="pDel" type="button">Delete account</button>
-  </div>
 </aside>
 
 <div class="scrim" id="setScrim"></div>
 <aside class="acct" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle" aria-hidden="true">
-  <header class="acct-h">
-    <h2 id="setTitle">Settings</h2>
-    <button class="acct-x" id="setClose" type="button" aria-label="Close settings">&times;</button>
-  </header>
-  <section class="set-sec" aria-labelledby="thTitle">
-    <h3 id="thTitle">Theme</h3>
-    <p id="thSub">Choose how Aurora Infix looks.</p>
-    <div class="themes" role="radiogroup" aria-labelledby="thTitle">
-      <button type="button" class="th sun" role="radio" aria-checked="false" data-theme="light" aria-label="Light mode">
-        <span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span>
-        <span>Light</span>
-      </button>
-      <button type="button" class="th moon" role="radio" aria-checked="true" data-theme="dark" aria-label="Dark mode">
-        <span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.6A8.5 8.5 0 1 1 10.4 3.5a6.8 6.8 0 0 0 10.1 10.1z"/></svg></span>
-        <span>Dark</span>
-      </button>
-    </div>
-  </section>
+    <header class="acct-h">
+        <h2 id="setTitle">Settings</h2>
+        <button class="acct-x" id="setClose" type="button" aria-label="Close settings">&times;</button>
+    </header>
+    <section class="set-sec" aria-labelledby="thTitle">
+        <h3 id="thTitle">Theme</h3>
+        <p id="thSub">Choose how Aurora Infix looks.</p>
+        <div class="themes" role="radiogroup" aria-labelledby="thTitle">
+            <button type="button" class="th sun" role="radio" aria-checked="false" data-theme="light" aria-label="Light mode">
+                <span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></span>
+                <span>Light</span>
+            </button>
+            <button type="button" class="th moon" role="radio" aria-checked="true" data-theme="dark" aria-label="Dark mode">
+                <span class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.6A8.5 8.5 0 1 1 10.4 3.5a6.8 6.8 0 0 0 10.1 10.1z"/></svg></span>
+                <span>Dark</span>
+            </button>
+        </div>
+    </section>
 
-  <section class="set-sec" aria-labelledby="shTitle">
-    <h3 id="shTitle">Your shop</h3>
-    <p>Saved with your data and sent to the backend once it is connected.</p>
-    <label class="f"><span>Shop name</span><input id="sShop" type="text" autocomplete="organization" placeholder="Ravi General Store"></label>
-    <label class="f"><span>GST number (optional)</span><input id="sGst" type="text" autocomplete="off" placeholder="22AAAAA0000A1Z5"></label>
-  </section>
+    <section class="set-sec" aria-labelledby="shTitle">
+        <h3 id="shTitle">Your shop</h3>
+        <p>Saved with your data and sent to the backend once it is connected.</p>
+        <label class="f"><span>Shop name</span><input id="sShop" type="text" autocomplete="organization" placeholder="Ravi General Store"></label>
+        <label class="f"><span>GST number (optional)</span><input id="sGst" type="text" autocomplete="off" placeholder="22AAAAA0000A1Z5"></label>
+    </section>
 
-  <section class="set-sec" aria-labelledby="vcTitle">
-    <h3 id="vcTitle">Voice</h3>
-    <p>Choose the language Aurora listens and speaks in. The “Hello Aurora” wake phrase works in English only for now; tapping the orb works in every language.</p>
-    <label class="f"><span>Language</span>
-      <select id="sLang">
-        <option value="en-IN">English (India)</option>
-        <option value="hi-IN">हिन्दी (Hindi)</option>
-        <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
-      </select></label>
-    <label class="f"><span>Speaking speed</span>
-      <select id="sRate">
-        <option value="0.85">Slow</option>
-        <option value="1">Normal</option>
-        <option value="1.2">Fast</option>
-      </select></label>
-    <label class="sw"><span>Speak replies aloud</span><input type="checkbox" id="sVoice"><i></i></label>
-  </section>
+    <section class="set-sec" aria-labelledby="vcTitle">
+        <h3 id="vcTitle">Voice</h3>
+        <p>Choose the language Aurora listens and speaks in. The “Hello Aurora” wake phrase works in English only for now; tapping the orb works in every language.</p>
+        <label class="f"><span>Language</span>
+            <select id="sLang">
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+                <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+            </select></label>
+        <label class="f"><span>Speaking speed</span>
+            <select id="sRate">
+                <option value="0.85">Slow</option>
+                <option value="1">Normal</option>
+                <option value="1.2">Fast</option>
+            </select></label>
+        <label class="sw"><span>Speak replies aloud</span><input type="checkbox" id="sVoice"><i></i></label>
+    </section>
 
-  <section class="set-sec" aria-labelledby="crTitle">
-    <h3 id="crTitle">Credit limit</h3>
-    <p>Aurora warns you when a customer owes more than this amount. Enter 0 to turn the warning off.</p>
-    <label class="f"><span>Limit per customer (₹)</span><input id="sCredit" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></label>
-  </section>
+    <section class="set-sec" aria-labelledby="crTitle">
+        <h3 id="crTitle">Credit limit</h3>
+        <p>Aurora warns you when a customer owes more than this amount. Enter 0 to turn the warning off.</p>
+        <label class="f"><span>Limit per customer (₹)</span><input id="sCredit" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></label>
+    </section>
 
-  <section class="set-sec" aria-labelledby="dpTitle">
-    <h3 id="dpTitle">Display</h3>
-    <label class="sw"><span>Larger text and spacing</span><input type="checkbox" id="sBig"><i></i></label>
-  </section>
+    <section class="set-sec" aria-labelledby="dpTitle">
+        <h3 id="dpTitle">Display</h3>
+        <label class="sw"><span>Larger text and spacing</span><input type="checkbox" id="sBig"><i></i></label>
+    </section>
 
-  <section class="set-sec" aria-labelledby="daTitle">
-    <h3 id="daTitle">Your data</h3>
-    <p>Everything stays in this browser until the backend is connected.</p>
-    <div class="set-btns">
-      <button class="go ghost" id="sExport" type="button">Export JSON</button>
-      <button class="go ghost" id="sClear" type="button">Clear all entries</button>
-    </div>
-  </section>
+    <section class="set-sec" aria-labelledby="daTitle">
+        <h3 id="daTitle">Your data</h3>
+        <p>Everything stays in this browser until the backend is connected.</p>
+        <div class="set-btns">
+            <button class="go ghost" id="sExport" type="button">Export JSON</button>
+            <button class="go ghost" id="sClear" type="button">Clear all entries</button>
+        </div>
+    </section>
 </aside>
 
 <section class="hero">
-  <aside class="side left">
-    <div class="glass kpi"><span>Sales</span><b id="sSales">₹0</b></div>
-    <div class="glass kpi"><span>Purchases</span><b id="sBuy">₹0</b></div>
-    <div class="glass kpi"><span>Expenses</span><b id="sExp">₹0</b></div>
-    <div class="glass kpi big"><span>Net profit today</span><b id="sProfit">₹0</b></div>
-  </aside>
+    <aside class="side left">
+        <div class="glass kpi"><span>Sales</span><b id="sSales">₹0</b></div>
+        <div class="glass kpi"><span>Purchases</span><b id="sBuy">₹0</b></div>
+        <div class="glass kpi"><span>Expenses</span><b id="sExp">₹0</b></div>
+        <div class="glass kpi big"><span>Net profit today</span><b id="sProfit">₹0</b></div>
+    </aside>
 
-  <div class="center">
-    <div class="chip"><b></b>AI BUSINESS ASSISTANT · VOICE ONLY</div>
-    <h1><small>Speak to your</small><span>business.</span></h1>
-    <div class="rule" aria-hidden="true"><i></i></div>
-    <p class="lead">Sales, stock, profit and credit. Just say it, Aurora Infix handles the rest.</p>
-    <div class="cta">
-      <button class="go" id="ctaTalk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Start talking</button>
-      <a class="go ghost" href="#how">See how it works<span class="go-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span></a>
+    <div class="center">
+        <div class="chip"><b></b>AI BUSINESS ASSISTANT · VOICE ONLY</div>
+        <h1><small>Speak to your</small><span>business.</span></h1>
+        <div class="rule" aria-hidden="true"><i></i></div>
+        <p class="lead">Sales, stock, profit and credit. Just say it, Aurora Infix handles the rest.</p>
+        <div class="cta">
+            <button class="go" id="ctaTalk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Start talking</button>
+            <a class="go ghost" href="#how">See how it works<span class="go-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4.5v13M6.5 12.5 12 18l5.5-5.5"/></svg></span></a>
+        </div>
+        <canvas id="orb" role="button" tabindex="0" aria-label="Tap to talk to Aurora Infix"></canvas>
+        <div class="status" id="status" aria-live="polite">TAP THE ORB AND SPEAK</div>
+        <div class="cap" aria-live="polite">
+            <span class="you" id="you">Try: “Sold 5 kg rice to Ravi for 300 rupees, he paid 200”</span>
+            <span class="nova" id="nova">Hello, I’m Aurora Infix. Just talk and I’ll handle the books.</span>
+        </div>
+        <div class="demo" id="demo"></div>
     </div>
-    <canvas id="orb" role="button" tabindex="0" aria-label="Tap to talk to Aurora Infix"></canvas>
-    <div class="status" id="status" aria-live="polite">TAP THE ORB AND SPEAK</div>
-    <div class="cap" aria-live="polite">
-      <span class="you" id="you">Try: “Sold 5 kg rice to Ravi for 300 rupees, he paid 200”</span>
-      <span class="nova" id="nova">Hello, I’m Aurora Infix. Just talk and I’ll handle the books.</span>
-    </div>
-    <div class="demo" id="demo"></div>
-  </div>
 
-  <aside class="side right">
-    <section class="glass tx" id="tx" aria-label="Text box">
-      <div class="tx-h"><h2>Type or dictate</h2><span class="tx-hint">Enter to send</span></div>
-      <textarea class="tx-in" id="txIn" rows="4" placeholder="Click here, then type or dictate. Try: Sold 5 kg rice to Ravi for 300" aria-label="Type or dictate your entry" spellcheck="false" autocomplete="off"></textarea>
-      <div class="tx-f"><span class="tx-note">Shift + Enter for a new line</span><div class="tx-bs"><button class="tx-b" id="txClr" type="button" disabled>Clear</button><button class="tx-b tx-go" id="txSend" type="button" disabled>Send<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
-    </section>
-    <div class="glass"><h2>Tomorrow, predicted</h2><ul id="tom"></ul></div>
-  </aside>
+    <aside class="side right">
+        <section class="glass tx" id="tx" aria-label="Text box">
+            <div class="tx-h"><h2>Type or dictate</h2><span class="tx-hint">Enter to send</span></div>
+            <textarea class="tx-in" id="txIn" rows="4" placeholder="Click here, then type or dictate. Try: Sold 5 kg rice to Ravi for 300" aria-label="Type or dictate your entry" spellcheck="false" autocomplete="off"></textarea>
+            <div class="tx-f"><span class="tx-note">Shift + Enter for a new line</span><div class="tx-bs"><button class="tx-b" id="txClr" type="button" disabled>Clear</button><button class="tx-b tx-go" id="txSend" type="button" disabled>Send<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+        </section>
+        <div class="glass"><h2>Tomorrow, predicted</h2><ul id="tom"></ul></div>
+    </aside>
 </section>
 
 <main class="wrap">
-  <div class="two">
-    <section class="glass"><h2>Live inventory</h2><div id="inv"></div></section>
-    <section class="glass"><h2>Customer credit</h2><div id="cust"></div></section>
-  </div>
+    <div class="two">
+        <section class="glass"><h2>Live inventory</h2><div id="inv"></div></section>
+        <section class="glass"><h2>Customer credit</h2><div id="cust"></div></section>
+    </div>
 
-  <span id="how"></span>
-  <h2 class="sec">How Aurora Infix thinks</h2>
-  <div class="caps" id="caps"></div>
+    <span id="how"></span>
+    <h2 class="sec">How Aurora Infix thinks</h2>
+    <div class="caps" id="caps"></div>
 
-  <div class="sec-row">
-    <h2 class="sec">Transaction stream</h2>
-    <button class="go ghost sm" id="undo" type="button" disabled>Undo last entry</button>
-  </div>
-  <section class="glass ticker"><div id="log"></div></section>
+    <div class="sec-row">
+        <h2 class="sec">Transaction stream</h2>
+        <button class="go ghost sm" id="undo" type="button" disabled>Undo last entry</button>
+    </div>
+    <section class="glass ticker"><div id="log"></div></section>
 </main>
 
 <div class="dock" id="dock" data-mode="idle">
-  <button class="dmic" id="dockMic" aria-label="Talk to Aurora Infix">
-    <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-  </button>
-  <div class="wave" id="wave" aria-hidden="true"></div>
-  <span class="dl" id="dockLabel">Tap the mic and speak</span>
+    <button class="dmic" id="dockMic" aria-label="Talk to Aurora Infix">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <span class="dl" id="dockLabel">Tap the mic and speak</span>
 </div>
 
 <script src="script.js"></script>
