@@ -1,26 +1,15 @@
-
 services:
-  aurora:
+  flask-backend:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
 
-    container_name: aurora-app
+    container_name: qwen-flask-backend
 
     ports:
-      - "5000:5000"
-
-    environment:
-      PYTHONUNBUFFERED: ${PYTHONUNBUFFERED:-1}
-      HF_HOME: ${HF_HOME:-/app/model-cache}
-      PYTHONPATH: /app:/app/backend
-
-    volumes:
-      - ./data:/app/data
-      - ./state.json:/app/state.json
-      - aurora_model_cache:/app/model-cache
+      - "3000:5000"
 
     restart: unless-stopped
 
-volumes:
-  aurora_model_cache:
+    environment:
+      PYTHONUNBUFFERED: "1"
